@@ -48,7 +48,9 @@ jobs:
           cat local.properties
 
       - name: Build mobile debug APK
-        run: ./gradlew :app:assembleMobileDebug --stacktrace
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleMobileDebug --stacktrace
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
